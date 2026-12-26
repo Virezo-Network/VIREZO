@@ -1,0 +1,12 @@
+services:
+  virezo-node:
+    build: .
+    ports: ["127.0.0.1:26657:26657"]
+    restart: unless-stopped
+  explorer:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./explorer:/app"]
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on: [virezo-node]
